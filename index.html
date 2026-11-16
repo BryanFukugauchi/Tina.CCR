@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="TINA CCR: ferramenta de apoio à triagem e identificação de neoplasias colorretais na Atenção Primária à Saúde (SUS). Projeto UNICAMP / COTUCA.">
+<meta name="description" content="TINA CCR: ferramenta de apoio à triagem e identificação de neoplasias colorretais na Atenção Primária à Saúde (SUS). Projeto COTUCA / UNICAMP.">
 <meta name="theme-color" content="#000000">
 <title>TINA CCR — Triagem e Identificação de Neoplasias na APS (Câncer Colorretal)</title>
 <link rel="icon" type="image/png" href="images/favicon.png">
@@ -134,6 +134,8 @@ dialog p{font-size:14px;color:var(--texto-2);margin-bottom:18px}
 .tl-actions{margin-top:8px}
 .btn-locked,.btn-locked:hover{opacity:.45;color:#64748B;border-color:#475569;cursor:not-allowed;transform:none;box-shadow:none}
 
+#tab-sobre .lead{text-align:justify}
+
 /* 6. RESULTADOS CLÍNICOS */
 .result{padding:20px 22px;border-radius:12px;margin-top:18px;border-left:8px solid;font-size:14.5px;line-height:1.65}
 .result h3{font-family:var(--font-display);margin-bottom:8px;font-size:16px}
@@ -197,7 +199,7 @@ dialog p{font-size:14px;color:var(--texto-2);margin-bottom:18px}
 
 <!-- ============================ TELA INICIAL ============================ -->
 <section id="screen-home" class="home" aria-label="Tela inicial">
-  <div class="top-brand">UNICAMP &nbsp;•&nbsp; COTUCA</div>
+  <div class="top-brand">COTUCA &nbsp;•&nbsp; UNICAMP</div>
   <h1 class="brand-h1"><img class="brand-logo" src="images/tinaCCR.png" alt="TINA CCR — Triagem e Identificação de Neoplasias na Atenção Primária à Saúde — Versão Câncer Colorretal"></h1>
   <button type="button" class="btn-iniciar" id="btn-iniciar">Iniciar triagem</button>
   <p class="home-aviso">Ferramenta de apoio à decisão para profissionais de enfermagem da Atenção Primária. Não substitui a avaliação clínica nem os protocolos locais. Projeto acadêmico: não utilize dados reais de pacientes sem a devida autorização institucional e adequação à LGPD.</p>
@@ -402,6 +404,8 @@ dialog p{font-size:14px;color:var(--texto-2);margin-bottom:18px}
         <strong><svg class="ic"><use href="#i-info"/></svg> Lembrete clínico (APS / SISREG)</strong>
         <ul>
           <li>O <strong>FIT</strong> é o teste de referência no SUS para <strong>assintomáticos de 50 a 75 anos</strong> (a cada 2 anos). Não é indicado para investigar quem já tem sintomas.</li>
+          <li>O <strong>FIT</strong> é o exame de rastreio <strong>preferencial</strong>; na sua ausência, pode-se realizar o <strong>g-FOBT (guaiaco)</strong>.</li>
+          <li>A <strong>colonoscopia</strong> é o exame <strong>padrão-ouro</strong> recomendado pelo SUS; a <strong>retossigmoidoscopia</strong> é apenas uma alternativa.</li>
           <li>Resultado <strong>positivo</strong> no FIT: encaminhar para <strong>colonoscopia</strong> (Atenção Especializada, via regulação).</li>
           <li><strong>Lei nº 13.896/2019 (Lei dos Trinta Dias):</strong> prazo máximo de <strong>30 dias</strong> para o agendamento e a realização do exame confirmatório de câncer após a solicitação.</li>
           <li>Colonoscopia ou retossigmoidoscopia <strong>normal</strong> em risco padrão: <strong>voltar ao rastreamento bienal</strong> com FIT, contando os <strong>2 anos a partir da data do novo exame</strong>, se o paciente se mantiver assintomático; de <strong>76 a 85 anos</strong>, a retomada exige avaliação individualizada. Alto risco segue protocolo específico.</li>
@@ -417,8 +421,8 @@ dialog p{font-size:14px;color:var(--texto-2);margin-bottom:18px}
               <div class="field"><label for="exame-tipo">Exame realizado <span class="req">*</span></label>
                 <select id="exame-tipo" class="control" aria-describedby="err-exame-tipo">
                   <option value="">Selecione o exame…</option>
-                  <option value="FIT">SOF — FIT (imunoquímico) — preferencial</option>
-                  <option value="g-FOBT">SOF — g-FOBT (guaiaco) — usar na ausência de FIT</option>
+                  <option value="FIT">FIT (imunoquímico)</option>
+                  <option value="g-FOBT">g-FOBT (guaiaco)</option>
                   <option value="Colonoscopia">Colonoscopia (Atenção Especializada)</option>
                   <option value="Retossigmoidoscopia">Retossigmoidoscopia (Atenção Especializada)</option>
                 </select><span class="err" id="err-exame-tipo"></span></div>
@@ -474,16 +478,17 @@ dialog p{font-size:14px;color:var(--texto-2);margin-bottom:18px}
             <thead><tr><th scope="col">Etapa</th><th scope="col">Condição clínico-demográfica</th><th scope="col">Ação principal da enfermagem</th><th scope="col">Destino / regulação</th></tr></thead>
             <tbody>
               <tr><th scope="row">1. Acolhimento</th><td>População adscrita à UBS</td><td>Busca ativa, anamnese e avaliação de sinais e sintomas</td><td>Atenção Primária (UBS)</td></tr>
-              <tr><th scope="row">Sintomático (sinais de alerta)</th><td>Sangramento retal, alteração do hábito intestinal, perda de peso, anemia (em qualquer idade)</td><td>Acionar o médico da equipe e encaminhar para investigação diagnóstica (FIT não se aplica)</td><td><strong>Atenção Especializada</strong> (colonoscopia preferencial)</td></tr>
-              <tr><th scope="row">Alto risco</th><td>Lynch, FAP, DII, histórico familiar de CCR, radiação ionizante abdominal/pélvica prévia ou histórico pessoal de CCR/pólipos adenomatosos</td><td>Identificar e registrar predisposição; não aplicar rastreamento populacional</td><td><strong>Gastroenterologia / Especializada</strong></td></tr>
-              <tr><th scope="row">Baixo risco &lt; 50 anos</th><td>Assintomático, sem alto risco</td><td>Promoção da saúde (alimentação, atividade física, álcool, tabaco)</td><td>Acompanhamento na UBS</td></tr>
-              <tr><th scope="row">Risco padrão: rastreamento bienal (50 a 75 anos)</th><td>Assintomático, sem alto risco</td><td>Solicitar <strong>FIT</strong> a cada 2 anos (kit de coleta domiciliar, sem preparo)</td><td>Laboratório de análises</td></tr>
+              <tr><th scope="row">Sintomático (sinais de alerta)</th><td>Fezes afinadas, tenesmo, cólica abdominal persistente, sangue vivo nas fezes, sangramento retal, perda de peso inexplicada, anemia de origem não esclarecida, distensão abdominal, massa palpável em abdômen ou mudança do hábito intestinal (em qualquer idade)</td><td>Acionar o médico da equipe para encaminhar para investigação diagnóstica (FIT e g-FOBT não se aplicam)</td><td><strong>Atenção Especializada (colonoscopia)</strong></td></tr>
+              <tr><th scope="row">Alto risco</th><td>Lynch, FAP, DII, histórico familiar de CCR, radiação ionizante abdominal/pélvica prévia ou histórico pessoal de CCR/pólipos adenomatosos</td><td>Identificar e registrar predisposição; não aplicar rastreamento populacional</td><td><strong>Área especializada (ex: coloproctologia)</strong></td></tr>
+              <tr><th scope="row">Baixo risco &lt; 50 anos</th><td>Assintomático, sem alto risco</td><td>Promoção à Saúde: estímulo a uma dieta rica em fibras, frutas e vegetais; evitar consumo de carnes processadas; reduzir o consumo de carnes vermelhas; cessar ou reduzir o etilismo e/ou o tabagismo; e manter atividade física regular</td><td>Acompanhamento na UBS</td></tr>
+              <tr><th scope="row">Risco padrão: rastreamento bienal (50 a 75 anos)</th><td>Assintomático, sem alto risco</td><td>Solicitar <strong>FIT</strong> a cada 2 anos (kit de coleta domiciliar, sem preparo); na ausência do FIT, pode-se realizar o <strong>g-FOBT (guaiaco)</strong></td><td>Laboratório de análises</td></tr>
               <tr><th scope="row">76 a 85 anos</th><td>Assintomático</td><td>Decisão individualizada com o médico (expectativa de vida e comorbidades)</td><td>Avaliação médica na UBS</td></tr>
               <tr><th scope="row">&gt; 85 anos</th><td>Assintomático</td><td>Rastreamento não indicado: o tempo de evolução do pólipo costuma superar a expectativa de vida e os riscos da colonoscopia (FIT positivo exige colonoscopia) superam os benefícios</td><td>Acompanhamento na UBS. Se houver sintomas: avaliação médica e conduta individualizada, independentemente da idade</td></tr>
-              <tr><th scope="row">FIT positivo (+)</th><td>Sangue oculto detectado</td><td>Regulação para exame confirmatório</td><td><strong>Atenção Especializada (colonoscopia)</strong></td></tr>
-              <tr><th scope="row">FIT negativo (−)</th><td>Sem sangue oculto</td><td>Registrar e agendar novo FIT em 2 anos</td><td>Acompanhamento na UBS</td></tr>
+              <tr><th scope="row">FIT ou g-FOBT positivo (+)</th><td>Sangue oculto detectado</td><td>Regulação para exame confirmatório (prazo máximo de 30 dias: Lei nº 13.896/2019)</td><td><strong>Atenção Especializada (colonoscopia)</strong></td></tr>
+              <tr><th scope="row">FIT ou g-FOBT negativo (−)</th><td>Sem sangue oculto</td><td>Registrar e agendar novo FIT (ou g-FOBT) em 2 anos</td><td>Acompanhamento na UBS</td></tr>
               <tr><th scope="row">Colonoscopia / retossigmoidoscopia normal</th><td>Sem lesões (risco padrão)</td><td>Voltar ao rastreamento bienal: novo FIT 2 anos após a data do exame</td><td>Acompanhamento na UBS</td></tr>
               <tr><th scope="row">Pólipo / adenoma ressecado</th><td>Lesão pré-neoplásica removida</td><td>Vigilância endoscópica conforme histopatológico</td><td>Atenção Especializada</td></tr>
+              <tr><th scope="row">Pólipo / adenoma identificado na retossigmoidoscopia</th><td>Lesão pré-neoplásica identificada</td><td>Encaminhar para colonoscopia (avaliação completa do cólon e ressecção)</td><td><strong>Atenção Especializada (colonoscopia)</strong></td></tr>
               <tr><th scope="row">Neoplasia confirmada</th><td>Laudo de lesão maligna</td><td>Regulação prioritária para oncologia</td><td><strong>Serviço de oncologia (alta complexidade)</strong></td></tr>
             </tbody>
           </table>
@@ -496,7 +501,7 @@ dialog p{font-size:14px;color:var(--texto-2);margin-bottom:18px}
     <section id="tab-sobre" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-sobre" tabindex="0" hidden>
       <div class="card">
         <h2>Sobre</h2>
-        <p class="lead">Este é o produto final de um Trabalho de Conclusão de Curso ao curso Técnico em Enfermagem Integrado do Colégio Técnico de Campinas (COTUCA) em 2026, que tem como título “TINA CCR - Ferramenta digital direcionada à enfermagem na atenção primária para detecção precoce do câncer colorretal”.</p>
+        <p class="lead">Este é o produto final de um Trabalho de Conclusão de Curso (TCC) apresentado ao curso Técnico em Enfermagem Integrado do Colégio Técnico de Campinas (COTUCA) em 2026, que tem como título “TINA CCR - Ferramenta digital direcionada à enfermagem na atenção primária para detecção precoce do câncer colorretal”.</p>
         <p class="lead">Os autores são Ana Livia Ferreira e Thierry Alexandre da Silva, e as orientadoras são a Prof.ª Dra. Julia Coelho Marcuz e a Prof.ª Dra. Mariana de Jesus Meszaros.</p>
         <h3 style="margin-top:22px">Resumo</h3>
         <p class="lead">O câncer colorretal (CCR), comumente desenvolvido a partir de pólipos, apresenta alta incidência e elevada mortalidade, e seu diagnóstico precoce é desafiador devido à ausência de sintomas iniciais, levando a tratamentos tardios e agressivos. A equipe de enfermagem desempenha papel crucial na busca ativa e identificação de pacientes suscetíveis, e a Atenção Primária à Saúde (APS) ocupa posição estratégica na identificação de riscos e na detecção precoce por testes laboratoriais, enquanto exames endoscópicos realizam a identificação secundária. Recentemente, diante de um cenário de escassez de políticas de rastreio robustas, o que contribuía para diagnósticos majoritariamente avançados, o Brasil aprovou diretrizes voltadas ao rastreamento do CCR para a implementação de um programa nacional. No entanto, foi identificada a necessidade da criação de uma ferramenta que apoiasse a concretização desse programa, orientando os profissionais, garantindo o cuidado integrado e acompanhamento contínuo do paciente, e coletando dados para auditoria e medição do desempenho do programa e adesão a ele. Assim, o estudo objetiva criar uma ferramenta digital de triagem para profissionais de enfermagem na APS, ajudando a consolidar o novo programa de rastreio do CCR, e consequentemente facilitando o diagnóstico precoce, e aumentando a sobrevida e a qualidade de vida dos pacientes frente à agressividade do CCR. Desse modo, trata-se de uma pesquisa aplicada, descritiva e de desenvolvimento tecnológico, de múltiplos métodos, com revisão narrativa da literatura e a iniciação de um estudo metodológico para a criação de um fluxograma e um website autorais, fundamentados nas diretrizes para o rastreamento de CCR publicadas pelo Ministério da Saúde em 2026. O website intitulado TINA CCR (Triagem e Identificação de Neoplasias na APS – versão CCR) é voltado aos profissionais de enfermagem da APS, com potencial para integração na estratégia e-SUS. Com isso, será possível direcionar pacientes na APS para um rastreio precoce deste câncer muitas vezes silencioso, mas que em fase tardia dificulta severamente o tratamento e sobrevida do paciente. O website, então, será uma ferramenta interativa, simples e de fácil acesso, que facilite o trabalho da enfermagem na APS e auxilie na sua conduta.</p>
@@ -506,7 +511,7 @@ dialog p{font-size:14px;color:var(--texto-2);margin-bottom:18px}
   </main>
 
   <footer class="app-footer">
-    <p><strong>TINA CCR</strong> · UNICAMP / COTUCA · Autores: <strong>Ana Livia Ferreira</strong> e <strong>Thierry Alexandre da Silva</strong></p>
+    <p><strong>TINA CCR</strong> · COTUCA / UNICAMP · Autores: <strong>Ana Livia Ferreira</strong> e <strong>Thierry Alexandre da Silva</strong></p>
     <p style="margin-top:8px"><strong>Fontes consultadas:</strong></p>
     <ul>
       <li><a href="https://www.gov.br/inca/pt-br/assuntos/noticias/2026/sus-inclui-teste-de-alta-tecnologia-para-rastreamento-de-cancer-colorretal" target="_blank" rel="noopener noreferrer">INCA / Ministério da Saúde — SUS inclui teste de alta tecnologia para rastreamento de câncer colorretal</a></li>
@@ -516,9 +521,9 @@ dialog p{font-size:14px;color:var(--texto-2);margin-bottom:18px}
       <li><a href="https://www.gov.br/inca/pt-br/assuntos/cancer/tipos/intestino" target="_blank" rel="noopener noreferrer">INCA — Câncer de intestino</a></li>
       <li><a href="https://www.uspreventiveservicestaskforce.org/uspstf/recommendation/colorectal-cancer-screening" target="_blank" rel="noopener noreferrer">USPSTF — Colorectal Cancer: Screening</a></li>
       <li><a href="https://saude.df.gov.br/documents/37101/0/Protocolo+de+A%C3%A7%C3%A3o+Programatica+no+C%C3%A2ncer+Colorretal_Preven%C3%A7%C3%A3o+e+Rastreamento.pdf/40c9872e-5690-90a7-644d-a59ca5009ad8?t=1744819927721" target="_blank" rel="noopener noreferrer">SES-DF — Protocolo de Ação Programática no Câncer Colorretal: Prevenção e Rastreamento</a></li>
-      <li>BRASIL. Lei nº 13.896, de 30 de outubro de 2019. Altera a Lei nº 12.732, de 22 de novembro de 2012, para que os exames relacionados ao diagnóstico de neoplasia maligna sejam realizados no prazo de 30 (trinta) dias, no caso em que especifica. Brasília, DF: Presidência da República, 2019. Disponível em: <a href="https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2019/lei/l13896.htm" target="_blank" rel="noopener noreferrer">https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2019/lei/l13896.htm</a>. Acesso em: 12 nov. 2026.</li>
+      <li><a href="https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2019/lei/l13896.htm" target="_blank" rel="noopener noreferrer">Lei nº 13.896, de 30 de outubro de 2019 (Lei dos Trinta Dias)</a></li>
     </ul>
-    <p>Ferramenta de apoio à decisão: não substitui julgamento clínico, protocolos locais nem a regulação. Conteúdo clínico conforme as fontes acima na data de consulta (outubro/2026).</p>
+    <p>Ferramenta de apoio à decisão: não substitui julgamento clínico, protocolos locais nem a regulação. Conteúdo clínico conforme as fontes acima na data de consulta (novembro/2026).</p>
   </footer>
 </div>
 
@@ -772,6 +777,7 @@ function classificar(idade, sintomas, riscos) {
       '<li>Se o médico indicar, prosseguir com o <strong>FIT</strong>.</li></ul>' };
   return { cod: 'ELEGIVEL_RASTREIO', cls: 'res-ok', titulo: 'Risco padrão — elegível ao rastreamento de rotina (assintomático, 50 a 75 anos)',
     html: '<ul><li><strong>Conduta:</strong> solicitar o <strong>FIT (teste imunoquímico fecal)</strong>, <strong>bienal</strong> (a cada 2 anos).</li>' +
+      '<li>O <strong>FIT</strong> é o exame de rastreio <strong>preferencial</strong>; na sua ausência, pode-se realizar o <strong>g-FOBT (guaiaco)</strong>.</li>' +
       '<li>O FIT usa kit de coleta domiciliar, <strong>sem preparo intestinal, sem dieta restritiva e com uma amostra</strong> (INCA/MS).</li>' +
       '<li>Resultado positivo: encaminhar para colonoscopia (Atenção Especializada). Negativo: repetir em 2 anos.</li></ul>' };
 }
@@ -787,11 +793,11 @@ function avaliarExame(tipo, res, ctx) {               // devolve status + bloco 
     html: '<ul><li>Detecção de sangue oculto nas fezes.</li><li><strong>Conduta:</strong> regulação para <strong>colonoscopia</strong> na Atenção Especializada (SISREG).</li><li><strong>Lei nº 13.896/2019 (Lei dos Trinta Dias):</strong> prazo máximo de <strong>30 dias</strong> para o agendamento e a realização do exame confirmatório de câncer após a solicitação.</li></ul>' };
   const fxR = sof && ctx && ctx.nasc && ctx.data ? faixaRepeticao(ctx.nasc, ctx.data, 2) : 'ok';
   if (sof && fxR === 'ind') return { cod: 'FIT_NEGATIVO', cls: 'res-warn', titulo: 'Sangue oculto NEGATIVO (' + tipo + ') — próxima repetição aos 76 a 85 anos',
-    html: '<ul><li>Registrar no prontuário e manter acompanhamento na UBS com práticas de promoção à saúde.</li><li><strong>Não agendar como rastreamento bienal:</strong> na data da próxima repetição de rotina (2 anos) o paciente terá <strong>de 76 a 85 anos</strong>, e a decisão de refazer o ' + tipo + ' continua <strong>individualizada</strong> (expectativa de vida e comorbidades).</li><li><strong>Próximo exame:</strong> definido pelo especialista.</li></ul>' };
+    html: '<ul><li>Registrar no prontuário e manter acompanhamento na UBS com práticas de promoção à saúde: estímulo a uma dieta rica em fibras, frutas e vegetais; evitar consumo de carnes processadas; reduzir o consumo de carnes vermelhas; cessar ou reduzir o etilismo e/ou o tabagismo; e manter atividade física regular.</li><li><strong>Não agendar como rastreamento bienal:</strong> na data da próxima repetição de rotina (2 anos) o paciente terá <strong>de 76 a 85 anos</strong>, e a decisão de refazer o ' + tipo + ' continua <strong>individualizada</strong> (expectativa de vida e comorbidades).</li><li><strong>Próximo exame:</strong> definido pelo especialista.</li></ul>' };
   if (sof && fxR === 'nao') return { cod: 'FIT_NEGATIVO', cls: 'res-warn', titulo: 'Sangue oculto NEGATIVO (' + tipo + ') — próxima repetição acima de 85 anos',
-    html: '<ul><li>Registrar no prontuário e manter acompanhamento na UBS com práticas de promoção à saúde.</li><li><strong>Não agendar novo rastreamento:</strong> na data da próxima repetição (2 anos) o paciente terá <strong>mais de 85 anos</strong>, faixa em que o rastreamento não é indicado.</li><li>Na presença de sintomas, é necessária avaliação médica e conduta individualizada, independentemente da idade.</li></ul>' };
+    html: '<ul><li>Registrar no prontuário e manter acompanhamento na UBS com práticas de promoção à saúde: estímulo a uma dieta rica em fibras, frutas e vegetais; evitar consumo de carnes processadas; reduzir o consumo de carnes vermelhas; cessar ou reduzir o etilismo e/ou o tabagismo; e manter atividade física regular.</li><li><strong>Não agendar novo rastreamento:</strong> na data da próxima repetição (2 anos) o paciente terá <strong>mais de 85 anos</strong>, faixa em que o rastreamento não é indicado.</li><li>Na presença de sintomas, é necessária avaliação médica e conduta individualizada, independentemente da idade.</li></ul>' };
   if (sof) return { cod: 'FIT_NEGATIVO', cls: 'res-ok', titulo: 'Sangue oculto NEGATIVO (' + tipo + ')',
-    html: '<ul><li>Registrar no prontuário e manter acompanhamento na UBS com práticas de promoção à saúde.</li><li><strong>Próximo exame:</strong> repetir o teste em <strong>2 anos</strong> (rastreamento bienal), mantendo-se assintomático e dentro dos 50–75 anos.</li></ul>' };
+    html: '<ul><li>Registrar no prontuário e manter acompanhamento na UBS com práticas de promoção à saúde: estímulo a uma dieta rica em fibras, frutas e vegetais; evitar consumo de carnes processadas; reduzir o consumo de carnes vermelhas; cessar ou reduzir o etilismo e/ou o tabagismo; e manter atividade física regular.</li><li><strong>Próximo exame:</strong> repetir o teste em <strong>2 anos</strong> (rastreamento bienal), mantendo-se assintomático e dentro dos 50–75 anos.</li></ul>' };
   if (res.startsWith('Normal')) {
     return { cod: 'ENDO_NORMAL', cls: 'res-ok', titulo: (tipo === 'Colonoscopia' ? 'Colonoscopia' : 'Retossigmoidoscopia') + ' normal / sem diagnóstico conclusivo',
       html: '<ul><li><strong>Exame normal.</strong></li>' +
