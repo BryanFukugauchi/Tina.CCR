@@ -145,6 +145,7 @@ dialog p{font-size:14px;color:var(--texto-2);margin-bottom:18px}
 .res-warn{background:rgba(120,53,15,.6);border-color:var(--warn);color:#FEF3C7}
 .res-info{background:rgba(30,58,138,.6);border-color:var(--azul);color:#E0F2FE}
 .res-max{background:rgba(88,28,135,.7);border-color:#C084FC;color:#F3E8FF}
+.res-gray{background:rgba(71,85,105,.6);border-color:#94A3B8;color:#E2E8F0}
 .note{background:rgba(30,58,138,.4);border:1px solid var(--azul);border-radius:12px;padding:16px 20px;margin-bottom:20px;font-size:14px;color:#E0F2FE}
 .note ul{padding-left:20px;margin-top:6px}
 
@@ -244,7 +245,7 @@ dialog p{font-size:14px;color:var(--texto-2);margin-bottom:18px}
     <!-- ABA 1 · CADASTRO -->
     <section id="tab-cadastro" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-cadastro" tabindex="0">
       <div class="card">
-        <h2 id="cad-titulo">1. Cadastro do paciente (e-SUS APS / Cartão Nacional de Saúde)</h2>
+        <h2 id="cad-titulo">Cadastro e-SUS</h2>
         <p class="lead">Campos com <span class="req" aria-hidden="true">*</span><span class="sr-only">asterisco</span> são obrigatórios. CPF e CNS são validados pelos dígitos verificadores.</p>
         <form id="form-cadastro" novalidate>
           <input type="hidden" id="cad-id">
@@ -312,7 +313,7 @@ dialog p{font-size:14px;color:var(--texto-2);margin-bottom:18px}
     <!-- ABA 2 · TRIAGEM -->
     <section id="tab-triagem" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-triagem" tabindex="0" hidden>
       <div class="card">
-        <h2>2. Triagem clínica e estratificação de risco</h2>
+        <h2>Triagem</h2>
         <div id="triagem-vazio" class="empty" hidden>Nenhum paciente selecionado. Selecione ou cadastre um paciente na aba <strong>1. Cadastro</strong> para realizar a triagem.</div>
         <div id="triagem-corpo">
           <form id="form-triagem" novalidate>
@@ -348,8 +349,8 @@ dialog p{font-size:14px;color:var(--texto-2);margin-bottom:18px}
               <legend style="color:var(--warn)">Etapa B — Alto risco (hereditário ou clínico)</legend>
               <p class="hint">Pessoas nestas condições não seguem o rastreamento populacional com FIT: seguem protocolo específico.</p>
               <div class="check-grid">
-                <label class="check"><input type="checkbox" class="chk-risco" value="Síndrome de Lynch (CCRNP) — pessoal ou familiar"><span>Síndrome de Lynch (CCRNP) — diagnóstico pessoal ou familiar</span></label>
-                <label class="check"><input type="checkbox" class="chk-risco" value="Polipose adenomatosa familiar (FAP) — pessoal ou familiar"><span>Polipose Adenomatosa Familiar (FAP) — diagnóstico pessoal ou familiar</span></label>
+                <label class="check"><input type="checkbox" class="chk-risco" value="Síndrome de Lynch (CCHNP) — pessoal ou familiar"><span>Síndrome de Lynch (CCHNP) — diagnóstico pessoal ou familiar</span></label>
+                <label class="check"><input type="checkbox" class="chk-risco" value="Polipose adenomatosa familiar (PAF) — pessoal ou familiar"><span>Polipose Adenomatosa Familiar (PAF) — diagnóstico pessoal ou familiar</span></label>
                 <label class="check"><input type="checkbox" class="chk-risco" value="Doença inflamatória intestinal (colite ulcerativa ou doença de Crohn)"><span>Doença Inflamatória Intestinal (colite ulcerativa ou doença de Crohn)</span></label>
                 <label class="check"><input type="checkbox" class="chk-risco" value="Histórico familiar de câncer colorretal"><span>Histórico familiar de câncer colorretal</span></label>
                 <label class="check"><input type="checkbox" class="chk-risco" value="Radiação ionizante abdominal/pélvica prévia (como em tratamento de outros cânceres)"><span>Radiação ionizante abdominal/pélvica prévia (como em tratamento de outros cânceres)</span></label>
@@ -501,10 +502,10 @@ dialog p{font-size:14px;color:var(--texto-2);margin-bottom:18px}
     <section id="tab-sobre" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-sobre" tabindex="0" hidden>
       <div class="card">
         <h2>Sobre</h2>
-        <p class="lead">Este é o produto final de um Trabalho de Conclusão de Curso (TCC) apresentado ao curso Técnico em Enfermagem Integrado do Colégio Técnico de Campinas (COTUCA) em 2026, que tem como título “TINA CCR - Ferramenta digital direcionada à enfermagem na atenção primária para detecção precoce do câncer colorretal”.</p>
-        <p class="lead">Os autores são Ana Livia Ferreira e Thierry Alexandre da Silva, e as orientadoras são a Prof.ª Dra. Julia Coelho Marcuz e a Prof.ª Dra. Mariana de Jesus Meszaros.</p>
+        <p class="lead">Este é o produto final de um Trabalho de Conclusão de Curso (TCC) apresentado ao curso Técnico em Enfermagem Integrado do Colégio Técnico de Campinas (COTUCA) em 2026, que tem como título “TINA CCR: ferramenta digital direcionada à enfermagem na Atenção Primária à Saúde para a detecção precoce do câncer colorretal”.</p>
+        <p class="lead">Os autores são Ana Livia Ferreira e Thierry Alexandre da Silva, e as orientadoras são Prof.ª Dra. Julia Coelho Marcuz e Prof.ª Dra. Mariana de Jesus Meszaros.</p>
         <h3 style="margin-top:22px">Resumo</h3>
-        <p class="lead">O câncer colorretal (CCR), comumente desenvolvido a partir de pólipos, apresenta alta incidência e elevada mortalidade, e seu diagnóstico precoce é desafiador devido à ausência de sintomas iniciais, levando a tratamentos tardios e agressivos. A equipe de enfermagem desempenha papel crucial na busca ativa e identificação de pacientes suscetíveis, e a Atenção Primária à Saúde (APS) ocupa posição estratégica na identificação de riscos e na detecção precoce por testes laboratoriais, enquanto exames endoscópicos realizam a identificação secundária. Recentemente, diante de um cenário de escassez de políticas de rastreio robustas, o que contribuía para diagnósticos majoritariamente avançados, o Brasil aprovou diretrizes voltadas ao rastreamento do CCR para a implementação de um programa nacional. No entanto, foi identificada a necessidade da criação de uma ferramenta que apoiasse a concretização desse programa, orientando os profissionais, garantindo o cuidado integrado e acompanhamento contínuo do paciente, e coletando dados para auditoria e medição do desempenho do programa e adesão a ele. Assim, o estudo objetiva criar uma ferramenta digital de triagem para profissionais de enfermagem na APS, ajudando a consolidar o novo programa de rastreio do CCR, e consequentemente facilitando o diagnóstico precoce, e aumentando a sobrevida e a qualidade de vida dos pacientes frente à agressividade do CCR. Desse modo, trata-se de uma pesquisa aplicada, descritiva e de desenvolvimento tecnológico, de múltiplos métodos, com revisão narrativa da literatura e a iniciação de um estudo metodológico para a criação de um fluxograma e um website autorais, fundamentados nas diretrizes para o rastreamento de CCR publicadas pelo Ministério da Saúde em 2026. O website intitulado TINA CCR (Triagem e Identificação de Neoplasias na APS – versão CCR) é voltado aos profissionais de enfermagem da APS, com potencial para integração na estratégia e-SUS. Com isso, será possível direcionar pacientes na APS para um rastreio precoce deste câncer muitas vezes silencioso, mas que em fase tardia dificulta severamente o tratamento e sobrevida do paciente. O website, então, será uma ferramenta interativa, simples e de fácil acesso, que facilite o trabalho da enfermagem na APS e auxilie na sua conduta.</p>
+        <p class="lead">O câncer colorretal (CCR), comumente desenvolvido a partir de pólipos, apresenta elevada morbimortalidade, e seu diagnóstico precoce é desafiador devido à ausência de sintomas iniciais, levando a tratamentos tardios e agressivos. A equipe de enfermagem desempenha papel crucial na busca ativa e identificação de pacientes suscetíveis, e a Atenção Primária à Saúde (APS) ocupa posição estratégica na identificação de riscos e na detecção precoce por testes laboratoriais, enquanto exames endoscópicos confirmam o diagnóstico. Recentemente, diante de um cenário de escassez de políticas de rastreio robustas, o que contribuía para diagnósticos majoritariamente avançados, o Brasil aprovou diretrizes voltadas ao rastreamento do CCR para a implementação de um programa nacional. No entanto, foi identificada a necessidade da criação de uma ferramenta que apoiasse a concretização desse programa, orientando os profissionais, favorecendo o cuidado integrado e acompanhamento contínuo do paciente, e coletando dados para auditoria e medição do desempenho do programa e adesão a ele. Assim, o estudo objetiva criar uma ferramenta digital de triagem para profissionais de enfermagem na APS, ajudando a consolidar o novo programa de rastreio do CCR, e consequentemente facilitando o diagnóstico precoce e aumentando a sobrevida e a qualidade de vida dos pacientes frente à agressividade do CCR. Trata-se de uma pesquisa aplicada, descritiva e de desenvolvimento tecnológico, de múltiplos métodos, com revisão narrativa da literatura e o início de um estudo metodológico para a criação de um fluxograma e um website autorais, fundamentados nas diretrizes para o rastreamento de CCR publicadas pelo Ministério da Saúde em 2026. O website intitulado TINA CCR (Triagem e Identificação de Neoplasias na APS – versão CCR) é voltado aos profissionais de enfermagem da APS, com potencial para integração na estratégia e-SUS APS. Com isso, pretende-se direcionar pacientes na APS para um rastreio precoce deste câncer muitas vezes silencioso, mas que em fase tardia dificulta severamente o tratamento e a sobrevida do paciente. O website, então, após validação, será uma ferramenta interativa, simples e de fácil acesso, que facilite o trabalho da enfermagem na APS e auxilie na sua conduta.</p>
         <p class="lead"><strong>Palavras-chave:</strong> neoplasias colorretais; detecção precoce de câncer; programas de rastreamento; atenção primária à saúde; enfermagem; saúde digital; triagem.</p>
       </div>
     </section>
@@ -519,7 +520,6 @@ dialog p{font-size:14px;color:var(--texto-2);margin-bottom:18px}
       <li><a href="https://www.gov.br/saude/pt-br/assuntos/pcdt/a/adenocarcinoma-de-colon-e-de-reto" target="_blank" rel="noopener noreferrer">Ministério da Saúde — PCDT do Adenocarcinoma de Cólon e de Reto</a></li>
       <li><a href="https://sboc.org.br/wp-content/uploads/2026/04/Diretrizes-SBOC-2026-C%E2%94%9C%E2%94%82lon-doen%E2%94%9Coa-localizada-v6-VERS%E2%94%9CaO-FINAL.pdf" target="_blank" rel="noopener noreferrer">SBOC — Diretrizes de Tratamentos Oncológicos 2026</a></li>
       <li><a href="https://www.gov.br/inca/pt-br/assuntos/cancer/tipos/intestino" target="_blank" rel="noopener noreferrer">INCA — Câncer de intestino</a></li>
-      <li><a href="https://www.uspreventiveservicestaskforce.org/uspstf/recommendation/colorectal-cancer-screening" target="_blank" rel="noopener noreferrer">USPSTF — Colorectal Cancer: Screening</a></li>
       <li><a href="https://saude.df.gov.br/documents/37101/0/Protocolo+de+A%C3%A7%C3%A3o+Programatica+no+C%C3%A2ncer+Colorretal_Preven%C3%A7%C3%A3o+e+Rastreamento.pdf/40c9872e-5690-90a7-644d-a59ca5009ad8?t=1744819927721" target="_blank" rel="noopener noreferrer">SES-DF — Protocolo de Ação Programática no Câncer Colorretal: Prevenção e Rastreamento</a></li>
       <li><a href="https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2019/lei/l13896.htm" target="_blank" rel="noopener noreferrer">Lei nº 13.896, de 30 de outubro de 2019 (Lei dos Trinta Dias)</a></li>
     </ul>
@@ -767,11 +767,11 @@ function classificar(idade, sintomas, riscos) {
     html: '<ul><li>Sem indicação de rastreamento populacional com FIT no momento (faixa do SUS: 50 a 75 anos).</li>' +
       '<li><strong>Promoção à Saúde:</strong> estímulo a uma dieta rica em fibras, frutas e vegetais; evitar consumo de carnes processadas; reduzir o consumo de carnes vermelhas; cessar ou reduzir o etilismo e/ou o tabagismo; e manter atividade física regular.</li>' +
       '<li>Orientar a procurar a UBS diante de qualquer sinal de alerta. Manter acompanhamento na UBS.</li></ul>' };
-  if (idade > 85) return { cod: 'SEM_RASTREIO_85', cls: 'res-warn', titulo: 'Idade acima de 85 anos — rastreamento não indicado',
+  if (idade > 85) return { cod: 'SEM_RASTREIO_85', cls: 'res-gray', titulo: 'Idade acima de 85 anos — rastreamento não indicado',
     html: '<ul><li>Depois dos 85 anos, o tempo que um pólipo leva para se transformar em um câncer agressivo costuma ser maior do que a expectativa de vida global do indivíduo.</li>' +
       '<li>No rastreamento, se o FIT der positivo, o próximo passo obrigatório é uma colonoscopia, exame invasivo cujos riscos de complicações (como perfuração intestinal ou problemas cardiovasculares) superam expressivamente os potenciais benefícios preventivos nessa faixa etária.</li>' +
       '<li><strong>Na presença de sintomas</strong>, é necessária avaliação médica e conduta individualizada: o sintoma é um alerta <strong>independente da idade</strong>.</li></ul>' };
-  if (idade > 75) return { cod: 'AVALIACAO_INDIVIDUAL', cls: 'res-warn', titulo: 'Idade de 76 a 85 anos',
+  if (idade > 75) return { cod: 'AVALIACAO_INDIVIDUAL', cls: 'res-gray', titulo: 'Idade de 76 a 85 anos',
     html: '<ul><li>Fora da faixa de rastreamento sistemático do SUS (50 a 75 anos).</li>' +
       '<li>A decisão de rastrear deve ser <strong>individualizada com o médico</strong>, considerando expectativa de vida e comorbidades (76 a 85 anos).</li>' +
       '<li>Se o médico indicar, prosseguir com o <strong>FIT</strong>.</li></ul>' };
@@ -909,7 +909,7 @@ function atualizarBanner() {
   $('active-ubs').textContent = p && p.ubs ? p.ubs : '—';
   $('active-esf').textContent = p && p.esf ? p.esf : '—';
 }
-function irParaInicio() { $('screen-app').style.display = 'none'; $('screen-home').style.display = 'flex'; window.scrollTo(0, 0); }
+function irParaInicio() { ativoId = null; salvar(); atualizarBanner(); renderLista(); $('screen-app').style.display = 'none'; $('screen-home').style.display = 'flex'; window.scrollTo(0, 0); }
 function iniciar() { $('screen-home').style.display = 'none'; $('screen-app').style.display = 'block'; trocarAba('cadastro'); window.scrollTo(0, 0); }
 
 function renderLista() {
@@ -919,7 +919,7 @@ function renderLista() {
   if (!lista.length) { tb.innerHTML = '<tr><td colspan="7" style="text-align:center;color:var(--muda);padding:18px">' + (pacientes.length ? 'Nenhum paciente encontrado para a busca.' : 'Nenhum paciente cadastrado ainda.') + '</td></tr>'; return; }
   tb.innerHTML = lista.map((p) => {
     const ativo = p.id === ativoId, n = esc(p.nome);
-    return '<tr class="linha-pac' + (ativo ? ' row-ativo' : '') + '" data-id="' + esc(p.id) + '"><td><strong>' + n + '</strong></td><td>' + esc(fmtCNS(p.cns)) + '</td><td>' + esc(cpfMascarado(p.cpf)) + '</td><td>' + calcIdade(p.nascimento) + ' anos</td><td>' + esc(p.esf || '—') + ' / ' + esc(p.ubs || '—') + '</td><td>' + pillStatus(p) + '</td>' +
+    return '<tr class="linha-pac' + (ativo ? ' row-ativo' : '') + '" data-id="' + esc(p.id) + '"><td><strong>' + n + '</strong></td><td>' + esc(fmtCNS(p.cns)) + '</td><td>' + esc(fmtCPF(p.cpf)) + '</td><td>' + calcIdade(p.nascimento) + ' anos</td><td>' + esc(p.esf || '—') + ' / ' + esc(p.ubs || '—') + '</td><td>' + pillStatus(p) + '</td>' +
       '<td><div class="btn-row"><button type="button" class="btn btn-sm" data-act="sel" data-id="' + esc(p.id) + '" aria-label="Selecionar ' + n + '"' + (ativo ? ' aria-pressed="true"' : '') + '>' + (ativo ? 'Selecionado' : 'Selecionar') + '</button>' +
       '<button type="button" class="btn btn-sm btn-ghost" data-act="edit" data-id="' + esc(p.id) + '" aria-label="Editar ' + n + '"><svg class="ic"><use href="#i-edit"/></svg></button>' +
       '<button type="button" class="btn btn-sm btn-ghost" data-act="del" data-id="' + esc(p.id) + '" aria-label="Excluir ' + n + '"><svg class="ic"><use href="#i-trash"/></svg></button></div></td></tr>';
@@ -928,7 +928,7 @@ function renderLista() {
 function limparFormCadastro() {
   $('form-cadastro').reset(); $('cad-id').value = '';
   ['cad-nome', 'cad-cns', 'cad-cpf', 'cad-nasc', 'cad-sexo', 'cad-esf', 'cad-ubs', 'cad-tel'].forEach((c) => setErr(c, ''));
-  $('cad-titulo').textContent = '1. Cadastro do paciente (e-SUS APS / Cartão Nacional de Saúde)';
+  $('cad-titulo').textContent = 'Cadastro e-SUS';
   $('btn-salvar-cad-txt').textContent = 'Salvar cadastro e iniciar atendimento';
   $('btn-cancelar-edicao').hidden = true;
 }
